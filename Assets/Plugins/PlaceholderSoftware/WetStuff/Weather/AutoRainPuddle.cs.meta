@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: 2ea6e21cdc44e1340b210da8f0f70efb
+timeCreated: 1542929204
+licenseType: Store
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 133615
+  packageName: Wet Stuff For Enviro
+  packageVersion: 4.1.3
+  assetPath: Assets/Plugins/PlaceholderSoftware/WetStuff/Weather/AutoRainPuddle.cs
+  uploadId: 452822
