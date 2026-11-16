@@ -9425,6 +9425,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -0.157
       objectReference: {fileID: 0}
+    - target: {fileID: 2518602854196715956, guid: c95ab41648a6f6b47860b4cba2b9bf7a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.041
+      objectReference: {fileID: 0}
     - target: {fileID: 2715228639972798225, guid: c95ab41648a6f6b47860b4cba2b9bf7a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.737
@@ -10152,6 +10156,10 @@ PrefabInstance:
       value: 270
       objectReference: {fileID: 0}
     - target: {fileID: 277678178053093497, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
+      propertyPath: flickeringLight
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 277678178053093497, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
       propertyPath: flickeringRenderer
       value: 
       objectReference: {fileID: 0}
@@ -10529,11 +10537,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7964616276936050569, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.239
+      value: 6.07
       objectReference: {fileID: 0}
     - target: {fileID: 7964616276936050569, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3.965
+      value: 2.95
       objectReference: {fileID: 0}
     - target: {fileID: 7974086656494753438, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
       propertyPath: m_Name
@@ -10677,7 +10685,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8602051186533962849, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.407
+      value: -1.41
+      objectReference: {fileID: 0}
+    - target: {fileID: 8602051186533962849, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 8602051186533962849, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.96
       objectReference: {fileID: 0}
     - target: {fileID: 8961857033538240737, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10815,6 +10831,8 @@ PrefabInstance:
     - {fileID: 3546950311188420059, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
     - {fileID: 2352624359838829388, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
     - {fileID: 6399266419825474671, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
+    - {fileID: 6841313539215735662, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
+    - {fileID: 7970482926610804283, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3577624055343311136, guid: 2c13d9e8e68249e44b38bb17b71bedc7, type: 3}
       insertIndex: 17
