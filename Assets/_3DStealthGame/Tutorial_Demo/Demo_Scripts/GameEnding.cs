@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
@@ -8,11 +8,13 @@ public class GameEnding : MonoBehaviour
     public float displayImageDuration = 1f;
     public GameObject player;
     public UIDocument uiDocument;
+    public AudioSource exitAudio;
+    public AudioSource caughtAudio;
 
     bool m_IsPlayerAtExit;
     bool m_IsPlayerCaught;
     float m_Timer;
-
+    bool m_HasAudioPlayed;
 
     private VisualElement m_EndScreen;
     private VisualElement m_CaughtScreen;
@@ -40,19 +42,24 @@ public class GameEnding : MonoBehaviour
     {
         if (m_IsPlayerAtExit)
         {
-            EndLevel(m_EndScreen, false);
+            EndLevel(m_EndScreen, false, exitAudio);
         }
         else if (m_IsPlayerCaught)
         {
-            EndLevel(m_CaughtScreen, true);
+            EndLevel(m_CaughtScreen, true, caughtAudio);
         }
     }
 
-    void EndLevel(VisualElement element, bool doRestart)
+    void EndLevel(VisualElement element, bool doRestart, AudioSource audioSource)
     {
+        if (!m_HasAudioPlayed)
+        {
+            audioSource.Play();
+            m_HasAudioPlayed = true;
+        }
+
         m_Timer += Time.deltaTime;
         element.style.opacity = m_Timer / fadeDuration;
-
         if (m_Timer > fadeDuration + displayImageDuration)
         {
             if (doRestart)
