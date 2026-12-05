@@ -5,9 +5,7 @@ using UnityEngine.InputSystem;
 public class fpsmovment : MonoBehaviour
 {
     [Header("Speed")]
-    [SerializeField] private float walkSpeed = 5f;
-    [SerializeField] private float runSpeed = 8f;
-    [SerializeField] private float crounchSpeed = 2f;
+    [SerializeField] private float walkSpeed = 0.1f;
 
     [Header("References")]
     [SerializeField] private Transform cameraTransform;

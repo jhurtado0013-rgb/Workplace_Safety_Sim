@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 namespace StealthGame
 {
@@ -7,7 +8,29 @@ namespace StealthGame
         public string KeyName = "Fire_Extinguisher";
         public bool destroyOnPickup = true;
 
+        [Header("Audio")]
+        public AudioClip interactSound;
+        [Range(0f, 1f)] public float soundVolume = 1f;
+
+        [Header("World Space UI Prompt")]
+        public GameObject promptUI;        // Drag the World Space Canvas here
+        public TextMeshProUGUI promptText; // Optional: drag the TMP Text here to override text
+        public string promptMessage = "Grab: F"; // Change to "Touch: F" on the alarm
+
         private PlayerInventory nearbyPlayer;
+
+        private void Start()
+        {
+            if (promptUI != null)
+            {
+                promptUI.SetActive(false);
+            }
+
+            if (promptText != null && !string.IsNullOrEmpty(promptMessage))
+            {
+                promptText.text = promptMessage;
+            }
+        }
 
         private void Update()
         {
@@ -22,7 +45,19 @@ namespace StealthGame
                     nearbyPlayer.hasFireAlarm = true;
                 }
 
+                // Play the specific sound assigned to this object
+                if (interactSound != null)
+                {
+                    AudioSource.PlayClipAtPoint(interactSound, transform.position, soundVolume);
+                }
+
                 Debug.Log("Found: " + KeyName);
+
+                // Hide prompt immediately on interaction
+                if (promptUI != null)
+                {
+                    promptUI.SetActive(false);
+                }
 
                 if (destroyOnPickup)
                 {
@@ -41,6 +76,7 @@ namespace StealthGame
             if (player != null)
             {
                 nearbyPlayer = player;
+                if (promptUI != null) promptUI.SetActive(true);
                 Debug.Log("Player ready to pick up: " + KeyName);
             }
         }
@@ -51,6 +87,7 @@ namespace StealthGame
             if (player != null && player == nearbyPlayer)
             {
                 nearbyPlayer = null;
+                if (promptUI != null) promptUI.SetActive(false);
             }
         }
     }

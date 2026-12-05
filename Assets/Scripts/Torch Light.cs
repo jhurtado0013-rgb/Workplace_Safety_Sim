@@ -1,25 +1,40 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-public class TorchLight : MonoBehaviour
+public class FlashlightToggle : MonoBehaviour
 {
-    [SerializeField] private InputActionReference toggleAction;
-    [SerializeField] private Light torchLight;
+    public Light flashLight;
+    public AudioSource audioSource;
+    public AudioClip soundFlashlightOn;
+    public AudioClip soundFlashlightOff;
 
-    private void OnEnable()
+    private bool isActive = false;
+
+    void Start()
     {
-        toggleAction.action.Enable();
-        toggleAction.action.performed += OnToggle;
+        // Ensure the flashlight starts in the off position
+        isActive = false;
+        if (flashLight != null)
+        {
+            flashLight.enabled = false;
+        }
     }
 
-    private void OnDisable()
+    void Update()
     {
-        toggleAction.action.performed -= OnToggle;
-        toggleAction.action.Disable();
-    }
+        // Toggle with the R key
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            isActive = !isActive;
+            flashLight.enabled = isActive;
 
-    private void OnToggle(InputAction.CallbackContext ctx)
-    {
-        torchLight.enabled = !torchLight.enabled;
+            if (isActive && soundFlashlightOn != null)
+            {
+                audioSource.PlayOneShot(soundFlashlightOn);
+            }
+            else if (!isActive && soundFlashlightOff != null)
+            {
+                audioSource.PlayOneShot(soundFlashlightOff);
+            }
+        }
     }
 }

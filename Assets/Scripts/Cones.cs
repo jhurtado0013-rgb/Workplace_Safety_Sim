@@ -3,6 +3,12 @@ using UnityEngine;
 public class HazardCone : MonoBehaviour
 {
     public Transform startPoint;
+    private AudioSource audioSource;
+
+    private void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -16,14 +22,15 @@ public class HazardCone : MonoBehaviour
 
     private void ResetPlayer(GameObject hitObject)
     {
-        // Looks for PlayerInventory since we know that is on your Player
         PlayerInventory player = hitObject.GetComponentInParent<PlayerInventory>();
-
         if (player != null && startPoint != null)
         {
-            CharacterController cc = player.GetComponent<CharacterController>();
+            if (audioSource != null && audioSource.clip != null)
+            {
+                audioSource.PlayOneShot(audioSource.clip);
+            }
 
-            // Briefly disable CharacterController so Unity allows teleporting
+            CharacterController cc = player.GetComponent<CharacterController>();
             if (cc != null)
             {
                 cc.enabled = false;

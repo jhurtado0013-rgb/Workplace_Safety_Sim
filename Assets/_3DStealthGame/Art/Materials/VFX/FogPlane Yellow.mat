@@ -72,6 +72,6 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - Color_5C2724CC: {r: 1, g: 0.5458693, b: 0, a: 0}
+    - Color_5C2724CC: {r: 0.040064104, g: 0.06415099, b: 0.047920644, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
